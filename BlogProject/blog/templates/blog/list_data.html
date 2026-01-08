@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+    <h1>List View</h1>
+    <a href="{% url 'post-form' %}">Create Post</a>
+    {% if posts %}
+        {% for post in posts %}
+        <a href="{% url 'profile' post.author.username %}"><h3>{{post.author.username}}</h3></a>
+        <p>{{post.content}}</p>
+        <a href=""><img src="{{post.image.url}}" alt="" width='140' height='200' /></a>
+        <p>{{post.created_at}}</p>
+        <a href="{% url 'like-post' post.id %}">Like({{post.likes.count}})</a>
+        {% endfor %}
+    {% else %}
+        <h1>No Data</h1>
+    {% endif %}
+{% endblock content %}

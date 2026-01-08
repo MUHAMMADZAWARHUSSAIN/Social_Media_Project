@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social App</title>
+</head>
+<body>
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'login' %}">Login</a>
+    <a href="#">Logout</a>
+    {% block content %}
+    {% endblock content %}
+</body>
+</html>
